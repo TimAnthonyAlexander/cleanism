@@ -12,7 +12,22 @@ export type SettingsTab = { to: string; label: string }
 export function SettingsTabs({ label, tabs }: { label: string; tabs: SettingsTab[] }) {
   if (tabs.length < 2) return null
   return (
-    <Box component="nav" aria-label={label} sx={{ display: 'flex', gap: 2.5, borderBottom: '1px solid var(--ui-hairline)', overflowX: 'auto' }}>
+    // The hairline is an inset shadow under the tabs (not a border they overlap with a
+    // negative margin): nothing sticks out, so the row never gets a scrollbar of its own. On
+    // narrow screens it still scrolls sideways, without a visible bar.
+    <Box
+      component="nav"
+      aria-label={label}
+      sx={{
+        display: 'flex',
+        gap: 2.5,
+        boxShadow: 'inset 0 -1px 0 var(--ui-hairline)',
+        overflowX: 'auto',
+        overflowY: 'hidden',
+        scrollbarWidth: 'none',
+        '&::-webkit-scrollbar': { display: 'none' },
+      }}
+    >
       {tabs.map((tab) => (
         <Box
           key={tab.to}
@@ -22,8 +37,8 @@ export function SettingsTabs({ label, tabs }: { label: string; tabs: SettingsTab
           sx={{
             display: 'inline-flex',
             alignItems: 'center',
+            flexShrink: 0,
             height: 36,
-            mb: '-1px',
             fontSize: '0.8125rem',
             whiteSpace: 'nowrap',
             color: 'text.secondary',
