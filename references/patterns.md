@@ -27,6 +27,7 @@ Contents: App shell · Switcher and menus · Page · Settings · Lists inside se
 - Then the context's pages, then other sections under a small grey label (`Typography variant="body2" color="textSecondary" sx={{ px: 1, pt: 2.5, pb: 0.5 }}`), then the signed-in person at the bottom above a hairline (avatar + name, opens the user menu: language, theme as `segments`, sign out).
 - Nav items are `NavLink`s styled with `itemSx`, a 16 px Lucide icon, an optional grey hint (a key) at the end. Only pages that exist get an entry — never a link ahead of its page.
 - Content: `flex: 1, minWidth: 0` on `background.default` (white). Each page renders its own `PageHeader`.
+- Global utilities (notification bell, later search) live at the right end of the page's top bar (`PageHeader`), never in the sidebar header — the switcher keeps its full width there. On phones they sit in the slim top bar next to the avatar.
 
 ```tsx
 <Box sx={{ minHeight: '100vh', display: 'flex', bgcolor: 'background.default' }}>
