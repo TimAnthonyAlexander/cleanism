@@ -1,0 +1,6 @@
+<!-- Inside <head> of index.html. The key must match MODE_STORAGE_KEY in theme.ts. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Apply a saved dark choice before the first paint (no light flash) -->
+<script>try { if (localStorage.getItem('ui-mode') === 'dark') document.documentElement.classList.add('dark') } catch (e) {}</script>
+<!-- Dark background until MUI's styles load (same value as background.default in theme.ts) -->
+<style>:root.dark { color-scheme: dark; background: #121212; }</style>
