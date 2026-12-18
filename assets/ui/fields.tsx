@@ -3,9 +3,9 @@ import { Box, InputBase, NativeSelect, Typography, type InputBaseProps, type Nat
 import { ChevronDown } from 'lucide-react'
 
 // Form controls in the cleanism look, not MUI's outlined fields with floating labels: no
-// border at rest (a faint grey well, or nothing at all in lists), a hairline under the
+// border at rest (a faint gray well, or nothing at all in lists), a hairline under the
 // pointer, the accent ring on the field itself. Labels sit to the left (rows) or above in
-// small grey text; placeholders say what to type.
+// small gray text; placeholders say what to type.
 
 const field = (dense: boolean, well: boolean) => ({
   fontSize: '0.8125rem',
@@ -25,7 +25,7 @@ const field = (dense: boolean, well: boolean) => ({
 })
 
 type Look = {
-  /** Inside a list row: 28 px, no grey well at rest (it reads as text until hovered) */
+  /** Inside a list row: 28 px, no gray well at rest (it reads as text until hovered) */
   dense?: boolean
 }
 
@@ -56,13 +56,13 @@ export function QuietSelect({ dense = false, icon, children, sx, ...props }: Nat
 }
 
 /**
- * Small grey label above, then the control, then a hint or the error. The control gets
+ * Small gray label above, then the control, then a hint or the error. The control gets
  * the id its input must carry and the id of the note (for aria-describedby).
  */
 export function Field({ label, hint, error, children }: {
   label: string
   hint?: string
-  /** Shown instead of the hint, in the accent colour */
+  /** Shown instead of the hint, in the accent color */
   error?: string
   children: (ids: { id: string; describedBy: string | undefined }) => ReactNode
 }) {

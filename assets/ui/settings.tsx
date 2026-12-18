@@ -3,7 +3,7 @@ import { Box, Typography } from '@mui/material'
 import { NavLink } from 'react-router'
 
 // Settings pages: text tabs, each its own address, above a narrow column (PageBody width
-// 640) of sections; each section a title, one grey sentence and rows (label left, control
+// 640) of sections; each section a title, one gray sentence and rows (label left, control
 // right) between hairlines. Changes save on their own, with a quiet "Saved" (useSaved).
 
 export type SettingsTab = { to: string; label: string }

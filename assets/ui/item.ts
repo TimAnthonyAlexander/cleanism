@@ -1,4 +1,4 @@
-/** One look for every item a list or menu holds (sidebar, switcher, user menu): 30 px, 13 px, grey under the pointer */
+/** One look for every item a list or menu holds (sidebar, switcher, user menu): 30 px, 13 px, 10 px radius (14 on the panel around it), gray under the pointer */
 export const itemSx = {
   display: 'flex',
   alignItems: 'center',
@@ -6,7 +6,7 @@ export const itemSx = {
   width: '100%',
   minHeight: 30,
   px: 1,
-  borderRadius: '6px',
+  borderRadius: '10px',
   border: 0,
   bgcolor: 'transparent',
   color: 'text.primary',
@@ -17,7 +17,7 @@ export const itemSx = {
   cursor: 'pointer',
   '& svg, & .hint': { color: 'text.secondary', flexShrink: 0 },
   '&:hover': { bgcolor: 'var(--ui-hover)' },
-  // The current page (react-router's NavLink sets .active): neutral grey, the accent is for actions
+  // The current page (react-router's NavLink sets .active): neutral gray, the accent is for actions
   '&.active': { bgcolor: 'var(--ui-selected)' },
   '&.active svg': { color: 'text.primary' },
   '@media (pointer: coarse)': { minHeight: 44 },

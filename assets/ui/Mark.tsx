@@ -1,6 +1,6 @@
 import { Box } from '@mui/material'
 
-/** A thing's sign (a project, a workspace): its first letter on neutral grey, like a person's initials */
+/** A thing's sign (a project, a workspace): its first letter on neutral gray, like a person's initials */
 export function Mark({ text, size = 18 }: { text: string; size?: number }) {
   return (
     <Box

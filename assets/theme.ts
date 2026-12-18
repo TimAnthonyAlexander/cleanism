@@ -8,8 +8,8 @@ import { createTheme, type Shadows } from '@mui/material/styles'
 /** The brand accent in light mode (e.g. a deep red, a calm blue) */
 export const ACCENT = '#c02a26'
 /**
- * The accent in dark mode: lighter, so accent-coloured text on the dark background passes
- * WCAG AA (≥ 4.5:1). Surfaces in this colour then carry near-black text (INK), because
+ * The accent in dark mode: lighter, so accent-colored text on the dark background passes
+ * WCAG AA (≥ 4.5:1). Surfaces in this color then carry near-black text (INK), because
  * white on a light accent fails. `ACCENT_DARK_HOVER` is the contained buttons' hover:
  * lighter still, since MUI's derived darker shade would drop the dark text below AA.
  */
@@ -34,7 +34,7 @@ const tokens = {
     '--ui-fill-hover': 'rgba(0, 0, 0, 0.085)',
     // A field's hairline, shown on hover and focus (ui/fields.tsx)
     '--ui-field-border': 'rgba(0, 0, 0, 0.14)',
-    // Behind initials and letter marks (AA with the text colour)
+    // Behind initials and letter marks (AA with the text color)
     '--ui-avatar-bg': '#e3e3e3',
     '--ui-shadow': '0 8px 24px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.06)',
   },
@@ -81,7 +81,7 @@ export const theme = createTheme({
       },
     },
   },
-  shape: { borderRadius: 6 },
+  shape: { borderRadius: 8 },
   shadows: ['none', ...Array<string>(24).fill(FLOAT)] as Shadows,
   // Short and functional; prefers-reduced-motion switches it off (MuiCssBaseline below)
   transitions: {
@@ -121,7 +121,7 @@ export const theme = createTheme({
       styleOverrides: { root: { '&.Mui-focusVisible': FOCUS_RING } },
     },
     // Compact, sentence case, flat. Primary: contained, once per view. Secondary:
-    // variant="text" color="inherit" → a light grey fill.
+    // variant="text" color="inherit" → a light gray fill.
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
@@ -148,7 +148,8 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           padding: 6,
-          borderRadius: 6,
+          // Square, so a pill would be a circle: softly rounded instead
+          borderRadius: 8,
           '&:hover': { backgroundColor: 'var(--ui-hover)' },
           '@media (pointer: coarse)': { padding: 12 },
         },
@@ -159,18 +160,32 @@ export const theme = createTheme({
     MuiLink: { defaultProps: { color: 'inherit', underline: 'always' } },
     // No elevation overlay: in dark mode MUI lightens raised paper with a gradient image
     MuiPaper: { defaultProps: { elevation: 0 }, styleOverrides: { root: { backgroundImage: 'none' } } },
-    // Floating things: the shadow carries a hairline ring, small radius
-    MuiPopover: { styleOverrides: { paper: { boxShadow: FLOAT, borderRadius: 8 } } },
-    MuiMenu: { styleOverrides: { paper: { boxShadow: FLOAT, borderRadius: 8 }, list: { padding: 4 } } },
-    MuiMenuItem: { styleOverrides: { root: { minHeight: 30, borderRadius: 4, fontSize: '0.8125rem', padding: '0 8px' } } },
+    // Floating things: the shadow carries a hairline ring. Rows inside are 10 and the panel
+    // pads 4, so 14 outside keeps the corners parallel (outer radius = inner + padding)
+    MuiPopover: { styleOverrides: { paper: { boxShadow: FLOAT, borderRadius: 14 } } },
+    MuiMenu: { styleOverrides: { paper: { boxShadow: FLOAT, borderRadius: 14 }, list: { padding: 4 } } },
+    MuiMenuItem: {
+      styleOverrides: {
+        root: {
+          minHeight: 32,
+          borderRadius: 10,
+          fontSize: '0.8125rem',
+          padding: '6px 10px',
+          '& svg': { color: 'var(--mui-palette-text-secondary)', flexShrink: 0 },
+          // MUI drops the min height to auto from sm up, which beats a plain minHeight here
+          '@media (min-width: 600px)': { minHeight: 32 },
+          '@media (pointer: coarse)': { minHeight: 44 },
+        },
+      },
+    },
     MuiAutocomplete: {
       styleOverrides: {
-        paper: { boxShadow: FLOAT, borderRadius: 8, marginTop: 4 },
-        listbox: { padding: 4, '& .MuiAutocomplete-option': { minHeight: 36, borderRadius: 4, fontSize: '0.8125rem' } },
+        paper: { boxShadow: FLOAT, borderRadius: 14, marginTop: 4 },
+        listbox: { padding: 4, '& .MuiAutocomplete-option': { minHeight: 36, borderRadius: 10, fontSize: '0.8125rem' } },
         noOptions: { fontSize: '0.8125rem' },
       },
     },
-    MuiDialog: { styleOverrides: { paper: { boxShadow: FLOAT, borderRadius: 10 } } },
+    MuiDialog: { styleOverrides: { paper: { boxShadow: FLOAT, borderRadius: 12 } } },
     MuiDrawer: { styleOverrides: { paper: { boxShadow: FLOAT } } },
     // A quiet note at the bottom: paper, hairline ring, 13 px
     MuiSnackbarContent: {
@@ -179,14 +194,14 @@ export const theme = createTheme({
           backgroundColor: 'var(--mui-palette-background-paper)',
           color: 'var(--mui-palette-text-primary)',
           boxShadow: FLOAT,
-          borderRadius: 8,
+          borderRadius: 10,
           fontSize: '0.8125rem',
           padding: '4px 14px',
           minWidth: 'auto !important',
         },
       },
     },
-    MuiTooltip: { styleOverrides: { tooltip: { fontSize: '0.75rem', fontWeight: 400, padding: '4px 8px', borderRadius: 4 } } },
+    MuiTooltip: { styleOverrides: { tooltip: { fontSize: '0.75rem', fontWeight: 400, padding: '4px 8px', borderRadius: 6 } } },
   },
 })
 

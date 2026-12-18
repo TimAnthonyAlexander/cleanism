@@ -48,7 +48,7 @@ export function PageHeader({ crumbs, actions, label = 'Breadcrumb' }: { crumbs: 
   )
 }
 
-/** The page's content: a centred column of the given width with air around it (640 for settings) */
+/** The page's content: a centered column of the given width with air around it (640 for settings) */
 export function PageBody({ width = 960, children }: { width?: number; children: ReactNode }) {
   return (
     <Box sx={{ px: { xs: 2, md: 5 }, pt: { xs: 3, md: 5 }, pb: 8 }}>
